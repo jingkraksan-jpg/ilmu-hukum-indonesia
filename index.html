@@ -21,11 +21,15 @@ header .sub{font-size:12.5px;opacity:.92;margin-top:3px;line-height:1.45}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:999px;
  padding:8px 14px;font-size:13px;transition:transform .15s ease,box-shadow .15s ease}
 button:active{transform:scale(.94)}
-#updateBtn{background:linear-gradient(120deg,#f59e0b,#ea580c);color:#fff;border:none;font-weight:700;
- box-shadow:0 4px 14px rgba(234,88,12,.45);display:inline-flex;align-items:center;gap:7px}
-#updateBtn:disabled{opacity:.65}
-#updateBtn .spin{display:inline-block;font-size:16px;line-height:1}
-#updateBtn.busy .spin{animation:rot 1s linear infinite}
+#updateBtn,#appUpdateBtn{color:#fff;border:none;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+#appUpdateBtn{background:linear-gradient(120deg,#059669,#0d9488 55%,#2563eb);
+ box-shadow:0 4px 14px rgba(5,150,105,.5)}
+#updateBtn{background:linear-gradient(120deg,#f59e0b,#ea580c);
+ box-shadow:0 4px 14px rgba(234,88,12,.45)}
+#updateBtn:disabled,#appUpdateBtn:disabled{opacity:.65}
+#updateBtn .spin,#appUpdateBtn .spin{display:inline-block;font-size:16px;line-height:1}
+#updateBtn.busy .spin,#appUpdateBtn.busy .spin{animation:rot 1s linear infinite}
+#updHint{font-size:11.5px;opacity:.88;margin-top:6px;line-height:1.45}
 @keyframes rot{to{transform:rotate(360deg)}}
 .lang{margin-left:auto;display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:3px}
 .lang button{border:none;background:transparent;color:#fff;font-weight:700;padding:6px 16px}
@@ -114,9 +118,11 @@ h3.secTitle{margin:4px 0 9px;font-size:17px}
   <div class="sub" id="appSub"></div>
   <div id="verInfo"></div>
   <div class="row">
+    <button id="appUpdateBtn"><span class="spin">🔄</span><span id="appUpdateLbl"></span></button>
     <button id="updateBtn"><span class="spin">⟳</span><span id="updateLbl"></span></button>
     <div class="lang"><button id="langId">ID</button><button id="langEn">EN</button></div>
   </div>
+  <div id="updHint"></div>
   <div id="updStatus"></div>
   <input id="search" type="search" autocomplete="off">
 </header>
@@ -154,8 +160,9 @@ var ICONS={
 document.getElementById('appIcon').innerHTML=ICONS.scales;
 var T={
  id:{sub:'Referensi hukum Indonesia — KUHP/KUHAP baru, putusan, studi kasus sampai inkracht',
-  update:'Update data terbaru', search:'Cari pasal, kata kunci, nomor perkara… (mis. Pasal 476, maling, cerai)',
-  snap:'Data awal per '+D.snapshotLabelId+'. Ketuk tombol Update untuk mengambil aplikasi dan data terbaru dari server update GitHub serta berita resmi langsung dari HP ini — tanpa install ulang. Update harian penuh juga berjalan di versi Space pukul 07.46 WITA.',
+  update:'Update data terbaru', appUpdate:'Update aplikasi',
+  updHint:'Update aplikasi = versi + data terbaru dari GitHub. Update data terbaru = berita resmi terbaru langsung dari HP ini.', search:'Cari pasal, kata kunci, nomor perkara… (mis. Pasal 476, maling, cerai)',
+  snap:'Data awal per '+D.snapshotLabelId+'. Ketuk "Update aplikasi" untuk mengambil versi dan data terbaru dari server update GitHub tanpa install ulang, atau "Update data terbaru" untuk berita resmi langsung dari HP ini. Update harian penuh juga berjalan di versi Space pukul 07.46 WITA.',
   unofficial:'Teks Bahasa Indonesia adalah teks yang berwenang. Versi English adalah terjemahan tidak resmi (unofficial translation).',
   back:'← Kembali', top:'↑ Kembali ke atas', results:'item', source:'Sumber', openSource:'Buka sumber resmi',
   ink:'INKRACHT', belum:'Belum inkracht — masih upaya hukum', unv:'Status inkracht belum terverifikasi', isNew:'BARU',
@@ -173,6 +180,12 @@ var T={
   st1err:'Tahap 1/2: server update belum terjangkau ('+ '{msg}' +'). Lanjut mengambil berita resmi.',
   st2:'Tahap 2/2: mengambil berita terbaru dari sumber resmi…',
   stDone:'Selesai. {detail}',
+  auCheck:'Memeriksa versi terbaru di GitHub…',
+  auFound:'Versi baru ditemukan (bundle {b}, data {d}). Mengunduh…',
+  auDownload:'Mengunduh {file}…', auVerify:'Memverifikasi SHA-256…',
+  auInstall:'Memasang versi baru…', auReload:'Selesai — versi baru terpasang dan terverifikasi, memuat ulang aplikasi…',
+  auCurrent:'Aplikasi sudah versi terbaru (bundle {b}, data {d}).',
+  auError:'Update aplikasi gagal ({msg}). Aplikasi tetap memakai versi terakhir yang baik (bundle {b}, data {d}).',
   newItems:'{n} item baru', noNew:'tidak ada item baru', failed:'gagal ({msg})',
   lastUpd:'Update terakhir', ver:'Versi aplikasi', dataVer:'Data', builtin:'bawaan APK', fromUpdate:'hasil auto-update',
   sortBy:'Urutkan tanggal', newest:'Terbaru', oldest:'Terlama', noDate:'Tanggal tidak tersedia',
@@ -188,8 +201,9 @@ var T={
   reqAgain:'Kirim / buka lagi di GitHub',
   reqTab:'Kategori saat mencari', reqDate:'Tanggal permintaan'},
  en:{sub:'Indonesian law reference — new KUHP/KUHAP, decisions, case studies to finality (inkracht)',
-  update:'Update latest data', search:'Search article, keyword, case number… (e.g. Article 476, theft, divorce)',
-  snap:'Initial data as of '+D.snapshotLabelEn+'. Tap Update to fetch the latest app and data from the GitHub update server plus official news directly on this phone — no reinstall needed. The full daily update also runs in the Space version at 07.46 WITA.',
+  update:'Update latest data', appUpdate:'Update app',
+  updHint:'Update app = latest version + data from GitHub. Update latest data = latest official news fetched on this phone.', search:'Search article, keyword, case number… (e.g. Article 476, theft, divorce)',
+  snap:'Initial data as of '+D.snapshotLabelEn+'. Tap "Update app" to fetch the latest version and data from the GitHub update server with no reinstall, or "Update latest data" for official news fetched on this phone. The full daily update also runs in the Space version at 07.46 WITA.',
   unofficial:'The Indonesian text is authoritative. The English version is an unofficial translation.',
   back:'← Back', top:'↑ Back to top', results:'items', source:'Source', openSource:'Open official source',
   ink:'FINAL AND BINDING (INKRACHT)', belum:'Not yet final — remedies pending', unv:'Finality status not yet verified', isNew:'NEW',
@@ -207,6 +221,12 @@ var T={
   st1err:'Stage 1/2: update server not reachable yet ({msg}). Continuing with official news.',
   st2:'Stage 2/2: fetching the latest news from official sources…',
   stDone:'Done. {detail}',
+  auCheck:'Checking GitHub for the latest version…',
+  auFound:'New version found (bundle {b}, data {d}). Downloading…',
+  auDownload:'Downloading {file}…', auVerify:'Verifying SHA-256…',
+  auInstall:'Installing the new version…', auReload:'Done — new version installed and verified, reloading the app…',
+  auCurrent:'The app is already up to date (bundle {b}, data {d}).',
+  auError:'App update failed ({msg}). The app keeps using the last good version (bundle {b}, data {d}).',
   newItems:'{n} new items', noNew:'no new items', failed:'failed ({msg})',
   lastUpd:'Last update', ver:'App version', dataVer:'Data', builtin:'built into the APK', fromUpdate:'from auto-update',
   sortBy:'Sort by date', newest:'Newest', oldest:'Oldest', noDate:'Date not available',
@@ -281,7 +301,7 @@ function dateTag(o){
 function verInfoText(){
  var t=T[lang],v=null;
  try{if(window.AndroidBridge)v=JSON.parse(AndroidBridge.versionInfo())}catch(e){}
- if(!v)v={appVersion:'1.4',bundleVersion:'1.4.0',dataVersion:D.dataVersion||'',source:'builtin'};
+ if(!v)v={appVersion:'1.5',bundleVersion:'1.5.0',dataVersion:D.dataVersion||'',source:'builtin'};
  var last=localStorage.getItem('ih-last-update');
  return t.ver+' '+v.appVersion+' · bundle '+v.bundleVersion+' · '+t.dataVer+' '+v.dataVersion
    +' ('+(v.source==='update'?t.fromUpdate:t.builtin)+')'
@@ -374,6 +394,8 @@ function render(){
  var t=T[lang],ALL=feedAll();
  document.getElementById('appSub').textContent=t.sub;
  document.getElementById('updateLbl').textContent=t.update;
+ document.getElementById('appUpdateLbl').textContent=t.appUpdate;
+ document.getElementById('updHint').textContent=t.updHint;
  document.getElementById('search').placeholder=t.search;
  document.getElementById('langId').className=lang==='id'?'on':'';
  document.getElementById('langEn').className=lang==='en'?'on':'';
@@ -558,10 +580,83 @@ function scrapeNews(lines,done){
  }
  next();
 }
-function runUpdate(){
- var t=T[lang],btn=document.getElementById('updateBtn');
+/*APPUPD-BEGIN*/
+function cmpVer(a,b){
+ var pa=String(a||'').split(/[^0-9]+/).filter(Boolean).map(Number);
+ var pb=String(b||'').split(/[^0-9]+/).filter(Boolean).map(Number);
+ for(var i=0;i<Math.max(pa.length,pb.length);i++){
+   var d=(pa[i]||0)-(pb[i]||0);if(d)return d>0?1:-1;
+ }
+ return String(a||'')<String(b||'')?-1:(String(a||'')>String(b||'')?1:0);
+}
+function isNewerVersion(newB,newD,curB,curD){
+ return cmpVer(newB,curB)>0||cmpVer(newD,curD)>0;
+}
+function fillVer(tpl,b,d,msg){
+ return String(tpl).replace('{b}',b||'-').replace('{d}',d||'-')
+  .replace('{msg}',msg||'').replace('{file}',msg||'');
+}
+function appUpdateResultLine(res,cur,t){
+ if(res&&res.status==='updated')return fillVer(t.auReload,res.bundleVersion,res.dataVersion);
+ if(res&&res.status==='current')
+   return fillVer(t.auCurrent,res.bundleVersion||cur.bundleVersion,res.dataVersion||cur.dataVersion);
+ return fillVer(t.auError,cur.bundleVersion,cur.dataVersion,
+   String((res&&res.message)||'tidak diketahui').slice(0,100));
+}
+function appUpdateStageLine(stage,detail,t){
+ if(stage==='checking')return t.auCheck;
+ if(stage==='found')return fillVer(t.auFound,detail.bundleVersion,detail.dataVersion);
+ if(stage==='downloading')return fillVer(t.auDownload,'','',detail.file||'');
+ if(stage==='verifying')return t.auVerify;
+ if(stage==='installing')return t.auInstall;
+ return null;
+}
+/*APPUPD-END*/
+var updBusy=false;
+function setUpdBusy(on,which){
+ updBusy=on;
+ ['appUpdateBtn','updateBtn'].forEach(function(id){
+   var b=document.getElementById(id);if(!b)return;
+   b.disabled=on;b.classList.toggle('busy',on&&id===which);
+ });
+}
+function curVersion(){
+ var v=null;
+ try{if(window.AndroidBridge)v=JSON.parse(AndroidBridge.versionInfo())}catch(e){}
+ return v||{appVersion:'1.5',bundleVersion:'1.5.0',dataVersion:D.dataVersion||'',source:'builtin'};
+}
+function runAppUpdate(){
+ var t=T[lang];
+ if(updBusy)return;
  if(!window.AndroidBridge){setStatus([t.noBridge]);return}
- btn.disabled=true;btn.classList.add('busy');
+ var cur=curVersion(),lines=[t.auCheck];
+ setUpdBusy(true,'appUpdateBtn');setStatus(lines);
+ var id='a'+(++cbSeq);
+ fetchCbs[id]=function(res){
+   lines.push(appUpdateResultLine(res,cur,t));setStatus(lines);
+   if(res&&res.status==='updated'){
+     localStorage.setItem('ih-last-update',todayLabel());
+     setTimeout(function(){AndroidBridge.reloadApp()},900);
+     return;
+   }
+   setUpdBusy(false);
+ };
+ fetchCbs[id+'-p']=function(stage,detail){
+   var line=appUpdateStageLine(stage,detail||{},t);
+   if(line&&lines[lines.length-1]!==line){lines.push(line);setStatus(lines)}
+ };
+ AndroidBridge.checkUpdate(id);
+}
+window.__updateProgress=function(id,stage,json){
+ var cb=fetchCbs[id+'-p'];if(!cb)return;
+ var detail={};try{detail=JSON.parse(json||'{}')}catch(e){}
+ cb(stage,detail);
+};
+function runUpdate(){
+ var t=T[lang];
+ if(updBusy)return;
+ if(!window.AndroidBridge){setStatus([t.noBridge]);return}
+ setUpdBusy(true,'updateBtn');
  var lines=[t.st1];setStatus(lines);
  var id='u'+(++cbSeq);
  fetchCbs[id]=function(res){
@@ -574,11 +669,12 @@ function runUpdate(){
    }
    lines[0]=res.status==='current'?t.st1cur
      :t.st1err.replace('{msg}',String(res.message||'').slice(0,80));
-   scrapeNews(lines,function(){btn.disabled=false;btn.classList.remove('busy')});
+   scrapeNews(lines,function(){setUpdBusy(false)});
  };
  AndroidBridge.checkUpdate(id);
 }
 document.getElementById('updateBtn').onclick=runUpdate;
+document.getElementById('appUpdateBtn').onclick=runAppUpdate;
 document.getElementById('search').addEventListener('input',function(e){query=e.target.value;detail=null;render()});
 document.getElementById('langId').onclick=function(){lang='id';localStorage.setItem('ih-lang',lang);render()};
 document.getElementById('langEn').onclick=function(){lang='en';localStorage.setItem('ih-lang',lang);render()};
@@ -588,8 +684,8 @@ window.addEventListener('scroll',function(){document.getElementById('topFab').st
 render();
 if(localStorage.getItem('ih-pending-news')==='1'&&window.AndroidBridge){
  localStorage.removeItem('ih-pending-news');
- var btn=document.getElementById('updateBtn');btn.disabled=true;btn.classList.add('busy');
- scrapeNews([T[lang].st1upd],function(){btn.disabled=false;btn.classList.remove('busy')});
+ setUpdBusy(true,'updateBtn');
+ scrapeNews([T[lang].st1upd],function(){setUpdBusy(false)});
 }
 </script>
 </body>

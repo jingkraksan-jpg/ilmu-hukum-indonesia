@@ -12,3 +12,7 @@ Data berasal dari sumber resmi/tepercaya; teks Bahasa Indonesia berwenang, Engli
 ## Permintaan tambah data
 
 Pencarian di aplikasi yang belum ada hasilnya bisa dijadikan masukan lewat GitHub Issues berlabel `permintaan-data` (tombol "Minta ditambahkan" di aplikasi membuka formulir issue terisi otomatis). Permintaan diteliti dari sumber resmi dan ditambahkan ke database pada update berikutnya.
+
+## Tombol Update aplikasi
+
+Di aplikasi ada tombol khusus "Update aplikasi" (versi + data terbaru dari repository ini, terverifikasi SHA-256, tanpa install ulang) dan tombol "Update data terbaru" untuk berita resmi langsung dari HP.

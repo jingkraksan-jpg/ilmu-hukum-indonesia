@@ -1,14 +1,14 @@
 {
   "app": "Ilmu Hukum Indonesia",
-  "bundleVersion": "1.4.0",
+  "bundleVersion": "1.5.0",
   "dataVersion": "2026-12-20.2151",
-  "releasedAt": "2026-12-21T00:04:42.671399+08:00",
-  "notes": "v1.4: pencarian kosong menjadi masukan tambah database via GitHub Issues (label permintaan-data), riwayat permintaan lokal, sort by date, data 20 Des 2026 21.51 WITA.",
+  "releasedAt": "2026-12-21T00:09:07.772907+08:00",
+  "notes": "v1.5: tombol khusus Update aplikasi (cek versi GitHub, unduh, verifikasi SHA-256, pasang tanpa install ulang) berdampingan tombol Update data terbaru untuk berita resmi; sort by date; pencarian kosong via GitHub Issues; data 20 Des 2026 21.51 WITA.",
   "files": [
     {
       "name": "index.html",
-      "sha256": "9be4cb252eed30d89f3b8e59be81c6a0c96248cd2a2f104c4b32b00d2281a667",
-      "size": 43210
+      "sha256": "9fbd373789552e5dceec29f15f0f07eb032ec3820fae49af0798ff8fb41a5262",
+      "size": 47751
     },
     {
       "name": "data.js",
