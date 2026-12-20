@@ -8,3 +8,7 @@ APK memeriksa `version.json`, mengunduh `index.html` + `data.js`, dan memverifik
 - `data.json` — snapshot data yang sama dalam JSON
 
 Data berasal dari sumber resmi/tepercaya; teks Bahasa Indonesia berwenang, English terjemahan tidak resmi. Tidak ada kredensial di repository ini.
+
+## Permintaan tambah data
+
+Pencarian di aplikasi yang belum ada hasilnya bisa dijadikan masukan lewat GitHub Issues berlabel `permintaan-data` (tombol "Minta ditambahkan" di aplikasi membuka formulir issue terisi otomatis). Permintaan diteliti dari sumber resmi dan ditambahkan ke database pada update berikutnya.

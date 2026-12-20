@@ -89,6 +89,22 @@ a{color:#6d28d9;font-weight:600;word-break:break-all}
 .tag.date{background:#dbeafe;color:#1e40af}
 .tag.nodate{background:#fee2e2;color:#991b1b}
 h3.secTitle{margin:4px 0 9px;font-size:17px}
+.reqPanel{background:linear-gradient(135deg,#fff7ed,#fdf2f8);border:2px dashed #ea580c;border-radius:16px;
+ padding:15px;margin:4px 0 14px;animation:fadeUp .45s ease both;box-shadow:0 4px 14px rgba(234,88,12,.15)}
+.reqPanel h3{margin:0 0 6px;font-size:16.5px}
+.reqPanel p{font-size:13.5px;line-height:1.6;margin:5px 0;color:#33415e}
+.reqPanel .kw{display:inline-block;background:#ffedd5;border:1px solid #fdba74;color:#9a3412;font-weight:700;
+ border-radius:999px;padding:3px 12px;margin:2px 0 6px;word-break:break-word}
+.reqBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.reqBtns a{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(120deg,#16a34a,#059669);
+ color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;
+ box-shadow:0 4px 14px rgba(5,150,105,.4);font-size:13.5px}
+.reqBtns button{font-weight:700}
+.reqList{margin-top:12px;border-top:1px solid #fed7aa;padding-top:9px}
+.reqList h4{margin:0 0 7px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#9a3412}
+.reqItem{background:#fff;border:1px solid #fed7aa;border-radius:12px;padding:8px 11px;margin-bottom:7px;font-size:13px;line-height:1.5}
+.reqItem .st{font-size:11.5px;color:var(--mut)}
+.reqMsg{font-size:12.5px;color:#15803d;font-weight:700;margin-top:8px;min-height:16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -114,6 +130,8 @@ var tab='semua', query='', detail=null, savedScroll=0;
 var sortDir=localStorage.getItem('ih-sort')==='old'?'old':'new';
 var localItems=[];
 try{localItems=JSON.parse(localStorage.getItem('ih-local-items')||'[]')}catch(e){localItems=[]}
+var reqItems=[];
+try{reqItems=JSON.parse(localStorage.getItem('ih-data-requests')||'[]')}catch(e){reqItems=[]}
 function feedAll(){
  var seen={},out=[];
  localItems.concat(D.feed).forEach(function(x){
@@ -158,7 +176,17 @@ var T={
   newItems:'{n} item baru', noNew:'tidak ada item baru', failed:'gagal ({msg})',
   lastUpd:'Update terakhir', ver:'Versi aplikasi', dataVer:'Data', builtin:'bawaan APK', fromUpdate:'hasil auto-update',
   sortBy:'Urutkan tanggal', newest:'Terbaru', oldest:'Terlama', noDate:'Tanggal tidak tersedia',
-  noBridge:'Jembatan update tidak tersedia di tampilan ini; buka dari aplikasi Android-nya.'},
+  noBridge:'Jembatan update tidak tersedia di tampilan ini; buka dari aplikasi Android-nya.',
+  reqTitle:'Belum ada di database',
+  reqBody:'Pencarian ini belum menemukan hasil di aplikasi. Jadikan masukan agar ditambahkan ke database: ketuk tombol di bawah untuk membuka halaman GitHub yang sudah terisi otomatis, lalu tekan "Submit new issue" di sana (perlu login GitHub di browser HP). Permintaanmu masuk ke GitHub, kemudian diteliti dari sumber resmi dan ditambahkan pada update database berikutnya — bukan instan, dan isi hukum tidak dikarang.',
+  reqBtn:'Minta ditambahkan via GitHub', reqCopy:'Salin teks permintaan', reqCopied:'Teks permintaan tersalin.',
+  reqCopyFail:'Tidak bisa menyalin otomatis; teks permintaan ditampilkan di bawah untuk disalin manual.',
+  reqSaved:'Permintaan tersimpan di HP ini.',
+  reqListTitle:'Permintaan saya di HP ini',
+  reqStOpened:'Sudah dibuka di GitHub — pastikan menekan Submit issue di sana; menunggu diteliti & ditambahkan pada update berikutnya.',
+  reqStDraft:'Belum dikirim ke GitHub — ketuk "Minta ditambahkan" untuk mengirimnya.',
+  reqAgain:'Kirim / buka lagi di GitHub',
+  reqTab:'Kategori saat mencari', reqDate:'Tanggal permintaan'},
  en:{sub:'Indonesian law reference — new KUHP/KUHAP, decisions, case studies to finality (inkracht)',
   update:'Update latest data', search:'Search article, keyword, case number… (e.g. Article 476, theft, divorce)',
   snap:'Initial data as of '+D.snapshotLabelEn+'. Tap Update to fetch the latest app and data from the GitHub update server plus official news directly on this phone — no reinstall needed. The full daily update also runs in the Space version at 07.46 WITA.',
@@ -182,7 +210,17 @@ var T={
   newItems:'{n} new items', noNew:'no new items', failed:'failed ({msg})',
   lastUpd:'Last update', ver:'App version', dataVer:'Data', builtin:'built into the APK', fromUpdate:'from auto-update',
   sortBy:'Sort by date', newest:'Newest', oldest:'Oldest', noDate:'Date not available',
-  noBridge:'The update bridge is not available in this view; open it from the Android app.'}
+  noBridge:'The update bridge is not available in this view; open it from the Android app.',
+  reqTitle:'Not in the database yet',
+  reqBody:'This search found no results in the app. Turn it into a request to add it to the database: tap the button below to open a pre-filled GitHub page, then press "Submit new issue" there (you need to be signed in to GitHub in your phone browser). Your request goes to GitHub, is then researched from official sources, and is added in a later database update — it is not instant, and legal content is never invented.',
+  reqBtn:'Request it via GitHub', reqCopy:'Copy request text', reqCopied:'Request text copied.',
+  reqCopyFail:'Automatic copy failed; the request text is shown below for manual copying.',
+  reqSaved:'Request saved on this phone.',
+  reqListTitle:'My requests on this phone',
+  reqStOpened:'Opened on GitHub — make sure you pressed Submit issue there; awaiting research and addition in a later update.',
+  reqStDraft:'Not yet sent to GitHub — tap "Request it" to send it.',
+  reqAgain:'Send / open again on GitHub',
+  reqTab:'Category when searching', reqDate:'Request date'}
 };
 var GUIDE=[
  {icon:'gavel',id:['KUHP Baru','UU No. 1 Tahun 2023 tentang KUHP, berlaku mulai 2 Januari 2026. Contoh padanan: pencurian pada Pasal 476.'],en:['New Criminal Code (KUHP)','Law No. 1 of 2023 on the Criminal Code, in force from 2 January 2026. Example: theft under Article 476.']},
@@ -243,11 +281,94 @@ function dateTag(o){
 function verInfoText(){
  var t=T[lang],v=null;
  try{if(window.AndroidBridge)v=JSON.parse(AndroidBridge.versionInfo())}catch(e){}
- if(!v)v={appVersion:'1.2',bundleVersion:'1.2.0',dataVersion:D.dataVersion||'',source:'builtin'};
+ if(!v)v={appVersion:'1.4',bundleVersion:'1.4.0',dataVersion:D.dataVersion||'',source:'builtin'};
  var last=localStorage.getItem('ih-last-update');
  return t.ver+' '+v.appVersion+' · bundle '+v.bundleVersion+' · '+t.dataVer+' '+v.dataVersion
    +' ('+(v.source==='update'?t.fromUpdate:t.builtin)+')'
    +(last?' · '+t.lastUpd+': '+last:'');
+}
+
+/*REQ-BEGIN*/
+var REQ_REPO='https://github.com/jingkraksan-jpg/ilmu-hukum-indonesia';
+function reqKey(q,tabName){return String(q||'').trim().toLowerCase()+'|'+(tabName||'semua')}
+function buildRequestText(q,tabLabel,langCode,dateLabel){
+ var id=langCode!=='en';
+ return (id?'Permintaan tambah data — Ilmu Hukum Indonesia':'Data addition request — Ilmu Hukum Indonesia')+'\n\n'
+  +(id?'Kata kunci pencarian yang belum ada di aplikasi: ':'Search keyword not yet in the app: ')+'"'+q+'"\n'
+  +(id?'Kategori saat mencari: ':'Category when searching: ')+tabLabel+'\n'
+  +(id?'Bahasa aplikasi: Bahasa Indonesia':'App language: English')+'\n'
+  +(id?'Tanggal permintaan: ':'Request date: ')+dateLabel+'\n\n'
+  +(id?'Mohon diteliti dari sumber resmi (peraturan/putusan/situs lembaga resmi) dan ditambahkan ke database pada update berikutnya, lengkap dengan pasal terkait, sumber, dan tanggalnya. Terima kasih.'
+      :'Please research this from official sources (regulations/decisions/official institution sites) and add it to the database in a later update, with related articles, source, and date. Thank you.');
+}
+function buildIssueUrl(q,tabLabel,langCode,dateLabel){
+ var title='[Permintaan data] '+q;
+ return REQ_REPO+'/issues/new?title='+encodeURIComponent(title)
+  +'&body='+encodeURIComponent(buildRequestText(q,tabLabel,langCode,dateLabel))
+  +'&labels='+encodeURIComponent('permintaan-data');
+}
+function dedupeRequests(list,item){
+ var k=reqKey(item.q,item.tab),out=[],found=false;
+ (list||[]).forEach(function(r){
+   if(reqKey(r.q,r.tab)===k){if(!found){out.push(item);found=true}}
+   else out.push(r);
+ });
+ if(!found)out.unshift(item);
+ return out.slice(0,100);
+}
+/*REQ-END*/
+function saveRequest(q,status){
+ var item={q:q,tab:tab,lang:lang,date:todayLabel(),status:status};
+ reqItems=dedupeRequests(reqItems,item);
+ try{localStorage.setItem('ih-data-requests',JSON.stringify(reqItems))}catch(e){}
+ return item;
+}
+function reqListHtml(){
+ var t=T[lang];if(!reqItems.length)return '';
+ var h='<div class="reqList"><h4>'+esc(t.reqListTitle)+' ('+reqItems.length+')</h4>';
+ reqItems.forEach(function(r){
+   var tabLabel=(t.tabs[r.tab]||r.tab);
+   h+='<div class="reqItem"><b>'+esc(r.q)+'</b> · '+esc(tabLabel)+' · '+esc(r.date)
+     +'<div class="st">'+esc(r.status==='opened'?t.reqStOpened:t.reqStDraft)+'</div>'
+     +'<a href="'+esc(buildIssueUrl(r.q,tabLabel,r.lang||lang,r.date))+'" data-req-open="'+esc(r.q)+'">'+esc(t.reqAgain)+'</a></div>';
+ });
+ return h+'</div>';
+}
+function reqPanelHtml(qRaw){
+ var t=T[lang],tabLabel=t.tabs[tab]||tab;
+ return '<div class="reqPanel"><h3>🔎 '+esc(t.reqTitle)+'</h3>'
+  +'<span class="kw">'+esc(qRaw)+'</span>'
+  +'<p>'+esc(t.reqBody)+'</p>'
+  +'<div class="reqBtns"><a id="reqSend" href="'+esc(buildIssueUrl(qRaw,tabLabel,lang,todayLabel()))+'">'
+  +esc(t.reqBtn)+'</a><button id="reqCopyBtn" type="button">'+esc(t.reqCopy)+'</button></div>'
+  +'<div class="reqMsg" id="reqMsg"></div>'
+  +reqListHtml()+'</div>';
+}
+function bindReqPanel(qRaw){
+ var t=T[lang],send=document.getElementById('reqSend'),copy=document.getElementById('reqCopyBtn');
+ if(send)send.onclick=function(){saveRequest(qRaw,'opened')};
+ if(copy)copy.onclick=function(){
+   saveRequest(qRaw,'draft');
+   var text=buildRequestText(qRaw,t.tabs[tab]||tab,lang,todayLabel());
+   var msg=document.getElementById('reqMsg');
+   function done(ok){
+     if(msg)msg.textContent=ok?(t.reqCopied+' '+t.reqSaved):t.reqCopyFail;
+     if(!ok&&msg){var pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.fontSize='12px';pre.textContent=text;msg.appendChild(pre)}
+   }
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+     navigator.clipboard.writeText(text).then(function(){done(true)},function(){fallbackCopy()});
+   }else fallbackCopy();
+   function fallbackCopy(){
+     try{
+       var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+       document.body.appendChild(ta);ta.select();
+       var ok=document.execCommand('copy');document.body.removeChild(ta);done(!!ok);
+     }catch(e){done(false)}
+   }
+ };
+ document.querySelectorAll('[data-req-open]').forEach(function(a){
+   a.onclick=function(){saveRequest(a.getAttribute('data-req-open'),'opened')};
+ });
 }
 function render(){
  var t=T[lang],ALL=feedAll();
@@ -281,6 +402,9 @@ function render(){
    +'<button data-sort="old" class="'+(sortDir==='old'?'on':'')+'">'+esc(t.oldest)+'</button>'
    +'</div></div>';
  h+='<div class="count">'+(feed.length+cases.length)+' '+t.results+'</div>';
+ var qRaw=query.trim(),totalRes=feed.length+cases.length;
+ if(qRaw&&totalRes===0)h+=reqPanelHtml(qRaw);
+ else if(!qRaw&&tab==='semua'&&reqItems.length)h+='<div class="reqPanel">'+reqListHtml()+'</div>';
  var merged=sortByDate(cases.map(function(c){return{kind:'case',o:c}})
    .concat(feed.map(function(x){return{kind:'feed',o:x}}))
    .map(function(w){w.o.__kind=w.kind;return w.o}));
@@ -308,6 +432,8 @@ function render(){
  m.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){tab=b.getAttribute('data-tab');render()}});
  m.querySelectorAll('[data-case]').forEach(function(el){el.onclick=function(){savedScroll=window.scrollY;detail={kind:'case',id:el.getAttribute('data-case')};render()}});
  m.querySelectorAll('[data-feed]').forEach(function(el){el.onclick=function(){savedScroll=window.scrollY;detail={kind:'feed',id:el.getAttribute('data-feed')};render()}});
+ if(qRaw&&totalRes===0)bindReqPanel(qRaw);
+ else document.querySelectorAll('[data-req-open]').forEach(function(a){a.onclick=function(){saveRequest(a.getAttribute('data-req-open'),'opened')}});
 }
 function sec(title,body){return body?'<h4>'+esc(title)+'</h4><p>'+esc(body)+'</p>':''}
 function timelineHtml(c){
