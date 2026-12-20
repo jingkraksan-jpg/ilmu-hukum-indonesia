@@ -167,7 +167,7 @@ var T={
   back:'← Kembali', top:'↑ Kembali ke atas', results:'item', source:'Sumber', openSource:'Buka sumber resmi',
   ink:'INKRACHT', belum:'Belum inkracht — masih upaya hukum', unv:'Status inkracht belum terverifikasi', isNew:'BARU',
   facts:'Fakta', demand:'Tuntutan kejaksaan', verdict:'Amar putusan', consid:'Pertimbangan hakim',
-  lesson:'Pelajaran hukum', timeline:'Lini masa perkara', basis:'Dasar status inkracht', exec:'Eksekusi',
+  lesson:'Pelajaran hukum', saran:'🎓 Saran Ahli Hukum', timeline:'Lini masa perkara', basis:'Dasar status inkracht', exec:'Eksekusi',
   article:'Pasal terkait', court:'Pengadilan', date:'Tanggal putusan', published:'Terbit', status:'Status proses',
   handling:'Institusi yang menangani', attention:'Mengapa menjadi perhatian publik', fetched:'Diambil',
   presump:'Asas praduga tak bersalah berlaku: seseorang belum dinyatakan bersalah sebelum putusan berkekuatan hukum tetap (inkracht).',
@@ -208,7 +208,7 @@ var T={
   back:'← Back', top:'↑ Back to top', results:'items', source:'Source', openSource:'Open official source',
   ink:'FINAL AND BINDING (INKRACHT)', belum:'Not yet final — remedies pending', unv:'Finality status not yet verified', isNew:'NEW',
   facts:'Facts', demand:'Prosecution demand', verdict:'Verdict (amar)', consid:'Judicial considerations',
-  lesson:'Legal lesson', timeline:'Case timeline', basis:'Basis of finality status', exec:'Execution',
+  lesson:'Legal lesson', saran:'🎓 Expert Legal Advice', timeline:'Case timeline', basis:'Basis of finality status', exec:'Execution',
   article:'Related articles', court:'Court', date:'Decision date', published:'Published', status:'Process status',
   handling:'Handling institution', attention:'Why it drew public attention', fetched:'Fetched',
   presump:'The presumption of innocence applies: a person is not declared guilty before a final and binding decision (inkracht).',
@@ -259,7 +259,7 @@ function pick(o,base){return o[base+(lang==='en'?'En':'Id')]||o[base]||''}
 function inkTag(s){var t=T[lang];if(s==='inkracht')return '<span class="tag ink">'+t.ink+'</span>';if(s==='belum')return '<span class="tag belum">'+t.belum+'</span>';return '<span class="tag unv">'+t.unv+'</span>'}
 function match(text,q){if(!q)return true;text=text.toLowerCase();var terms=[q];(SYN[q]||[]).forEach(function(s){terms.push(s)});return terms.some(function(x){return text.indexOf(x)>-1})||q.split(/\s+/).every(function(w){return text.indexOf(w)>-1})}
 function feedText(x){return [x.title,x.titleId,x.titleEn,x.caseNumber,x.relatedArticle,x.court,x.source,x.snippetId,x.snippetEn,x.caseCategory].join(' ')}
-function caseText(c){return [c.title,c.titleId,c.titleEn,c.caseNumber,c.article,c.court,c.category,c.factsId,c.factsEn,c.verdictId,c.verdictEn].join(' ')}
+function caseText(c){return [c.title,c.titleId,c.titleEn,c.caseNumber,c.article,c.court,c.category,c.factsId,c.factsEn,c.verdictId,c.verdictEn,c.lessonId,c.lessonEn,c.saranAhli,c.saranAhliEn,c.saranAhli?'Saran Ahli Hukum expert legal advice':''].join(' ')}
 var MONTHS={januari:0,februari:1,maret:2,april:3,mei:4,juni:5,juli:6,agustus:7,september:8,oktober:9,november:10,desember:11,
  january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11,
  jan:0,feb:1,mar:2,apr:3,jun:5,jul:6,agu:7,aug:7,sep:8,okt:9,oct:9,nov:10,des:11,dec:11};
@@ -301,7 +301,7 @@ function dateTag(o){
 function verInfoText(){
  var t=T[lang],v=null;
  try{if(window.AndroidBridge)v=JSON.parse(AndroidBridge.versionInfo())}catch(e){}
- if(!v)v={appVersion:'1.5',bundleVersion:'1.5.0',dataVersion:D.dataVersion||'',source:'builtin'};
+ if(!v)v={appVersion:'1.5',bundleVersion:'1.6.0',dataVersion:D.dataVersion||'',source:'builtin'};
  var last=localStorage.getItem('ih-last-update');
  return t.ver+' '+v.appVersion+' · bundle '+v.bundleVersion+' · '+t.dataVer+' '+v.dataVersion
    +' ('+(v.source==='update'?t.fromUpdate:t.builtin)+')'
@@ -481,7 +481,7 @@ function detailHtml(d){
      +(c.article?'<br>'+esc(t.article)+': '+esc(c.article):'')+'</div>'
      +sec(t.facts,pick(c,'facts'))+sec(t.demand,pick(c,'demand'))+sec(t.verdict,pick(c,'verdict'))
      +sec(t.consid,pick(c,'consideration'))+timelineHtml(c)
-     +sec(t.basis,pick(c,'inkrachtBasis'))+sec(t.exec,pick(c,'executionStatus'))+sec(t.lesson,pick(c,'lesson'));
+     +sec(t.basis,pick(c,'inkrachtBasis'))+sec(t.exec,pick(c,'executionStatus'))+sec(t.lesson,pick(c,'lesson'))+sec(t.saran,pick(c,'saranAhli'));
    if(c.sourceUrl)h+='<p><a href="'+esc(c.sourceUrl)+'">'+esc(t.openSource)+(c.sourceLabel?' ('+esc(c.sourceLabel)+')':'')+'</a></p>';
  }else{
    var x=feedAll().filter(function(y){return String(y.id)===String(d.id)})[0];if(!x)return '';
@@ -623,7 +623,7 @@ function setUpdBusy(on,which){
 function curVersion(){
  var v=null;
  try{if(window.AndroidBridge)v=JSON.parse(AndroidBridge.versionInfo())}catch(e){}
- return v||{appVersion:'1.5',bundleVersion:'1.5.0',dataVersion:D.dataVersion||'',source:'builtin'};
+ return v||{appVersion:'1.5',bundleVersion:'1.6.0',dataVersion:D.dataVersion||'',source:'builtin'};
 }
 function runAppUpdate(){
  var t=T[lang];
