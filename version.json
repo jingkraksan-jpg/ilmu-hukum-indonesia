@@ -1,9 +1,9 @@
 {
   "app": "Ilmu Hukum Indonesia",
   "bundleVersion": "1.5.0",
-  "dataVersion": "2026-12-20.2151",
-  "releasedAt": "2026-12-21T00:09:07.772907+08:00",
-  "notes": "v1.5: tombol khusus Update aplikasi (cek versi GitHub, unduh, verifikasi SHA-256, pasang tanpa install ulang) berdampingan tombol Update data terbaru untuk berita resmi; sort by date; pencarian kosong via GitHub Issues; data 20 Des 2026 21.51 WITA.",
+  "dataVersion": "2026-12-21.0014",
+  "releasedAt": "2026-12-21T00:14:41.785728+08:00",
+  "notes": "Update data 21 Des 2026: tambah penghentian sementara rekening (PPATK, UU 8/2010) atas permintaan pengguna; bundle 1.5.0 tetap.",
   "files": [
     {
       "name": "index.html",
@@ -12,8 +12,8 @@
     },
     {
       "name": "data.js",
-      "sha256": "2e6f010f1ee48eec08343ed0087100ce5a5ebfdf6cf5bbf5fdd1a1df4f700d93",
-      "size": 1142843
+      "sha256": "3d94e966a571120d39fd1baf1c3c1539e23d59e9c40af5d02423f5520400f24f",
+      "size": 1149956
     }
   ]
 }
