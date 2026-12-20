@@ -1,0 +1,19 @@
+{
+  "app": "Ilmu Hukum Indonesia",
+  "bundleVersion": "1.3.0",
+  "dataVersion": "2026-12-20.2151",
+  "releasedAt": "2026-12-20T23:38:29.135296+08:00",
+  "notes": "v1.3: server update pindah ke GitHub, sort by date, data 20 Des 2026 21.51 WITA (305 feed, 93 studi kasus).",
+  "files": [
+    {
+      "name": "index.html",
+      "sha256": "09d2e4cad33232d1a3d219740e0666776edc196d8cf1244b5ebce1f2dff4dd44",
+      "size": 34971
+    },
+    {
+      "name": "data.js",
+      "sha256": "2e6f010f1ee48eec08343ed0087100ce5a5ebfdf6cf5bbf5fdd1a1df4f700d93",
+      "size": 1142843
+    }
+  ]
+}

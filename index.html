@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilmu Hukum Indonesia</title>
+<style>
+:root{--bg:#eef2fb;--card:#ffffff;--ink:#17203a;--mut:#5b6b8c;--line:#dbe4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);
+ background:linear-gradient(180deg,#dbeafe 0,#eef2fb 220px,#fdf4e3 100%);min-height:100vh}
+header{position:sticky;top:0;z-index:20;color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;
+ background:linear-gradient(120deg,#1e3a8a,#6d28d9 45%,#b45309 90%);background-size:200% 200%;
+ animation:gradMove 14s ease infinite;box-shadow:0 6px 20px rgba(30,41,82,.35)}
+@keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+header h1{font-size:20px;margin:0;display:flex;align-items:center;gap:9px}
+header h1 svg{width:28px;height:28px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+header .sub{font-size:12.5px;opacity:.92;margin-top:3px;line-height:1.45}
+#verInfo{font-size:11.5px;opacity:.85;margin-top:2px}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:999px;
+ padding:8px 14px;font-size:13px;transition:transform .15s ease,box-shadow .15s ease}
+button:active{transform:scale(.94)}
+#updateBtn{background:linear-gradient(120deg,#f59e0b,#ea580c);color:#fff;border:none;font-weight:700;
+ box-shadow:0 4px 14px rgba(234,88,12,.45);display:inline-flex;align-items:center;gap:7px}
+#updateBtn:disabled{opacity:.65}
+#updateBtn .spin{display:inline-block;font-size:16px;line-height:1}
+#updateBtn.busy .spin{animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.lang{margin-left:auto;display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:3px}
+.lang button{border:none;background:transparent;color:#fff;font-weight:700;padding:6px 16px}
+.lang button.on{background:#fff;color:#6d28d9;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#search{width:100%;padding:13px 15px;border-radius:14px;border:none;font-size:15px;margin-top:10px;
+ box-shadow:0 4px 14px rgba(15,23,42,.18);outline:none}
+#search:focus{box-shadow:0 0 0 3px rgba(245,158,11,.65)}
+#updStatus{font-size:12.5px;margin-top:8px;line-height:1.55;white-space:pre-line}
+#updStatus:empty{display:none}
+main{padding:14px 14px 120px;max-width:880px;margin:0 auto}
+.banner{background:linear-gradient(120deg,#fef3c7,#fde68a);border:1px solid #f59e0b;border-radius:14px;
+ padding:11px 13px;font-size:13px;line-height:1.55;margin-bottom:12px;animation:fadeUp .5s ease both}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips button{white-space:nowrap;font-weight:600;color:#fff;border:none;box-shadow:0 3px 9px rgba(15,23,42,.18)}
+.chips button{opacity:.72}.chips button.on{opacity:1;transform:scale(1.06);box-shadow:0 5px 14px rgba(15,23,42,.3)}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid #94a3b8;border-radius:16px;
+ padding:13px 14px;margin-bottom:10px;box-shadow:0 3px 10px rgba(30,41,82,.07);
+ animation:fadeUp .45s ease both;animation-delay:calc(var(--d,0)*45ms)}
+.card:active{transform:scale(.99)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card h3{margin:0 0 5px;font-size:15.5px;line-height:1.4}
+.meta{font-size:12px;color:var(--mut);margin-bottom:6px;line-height:1.6}
+.snip{font-size:13.5px;line-height:1.55;color:#33415e;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:#e2e8f0;color:#334155;margin-right:5px}
+.tag.ink{background:linear-gradient(120deg,#16a34a,#059669);color:#fff}
+.tag.belum{background:linear-gradient(120deg,#dc2626,#e11d48);color:#fff}
+.tag.unv{background:linear-gradient(120deg,#f59e0b,#d97706);color:#fff}
+.tag.new{background:linear-gradient(120deg,#ec4899,#8b5cf6);color:#fff;animation:pulse 1.6s ease infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+a{color:#6d28d9;font-weight:600;word-break:break-all}
+.detail{animation:slideIn .35s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.detail h2{font-size:20px;line-height:1.4}
+.detail h4{margin:16px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#6d28d9}
+.detail p{font-size:14.5px;line-height:1.65;white-space:pre-wrap;margin:4px 0}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.guide .card{margin:0;border:none;color:#fff;min-height:118px}
+.guide h3{font-size:14.5px;display:flex;align-items:center;gap:8px}
+.guide h3 svg{width:24px;height:24px;flex:none}
+.guide p{font-size:12.5px;line-height:1.5;margin:0;opacity:.95}
+.g0{background:linear-gradient(135deg,#b91c1c,#ea580c)!important}
+.g1{background:linear-gradient(135deg,#1d4ed8,#0891b2)!important}
+.g2{background:linear-gradient(135deg,#6d28d9,#9333ea)!important}
+.g3{background:linear-gradient(135deg,#0f766e,#16a34a)!important}
+.g4{background:linear-gradient(135deg,#db2777,#e11d48)!important}
+.g5{background:linear-gradient(135deg,#15803d,#65a30d)!important}
+.g6{background:linear-gradient(135deg,#0369a1,#2563eb)!important}
+.g7{background:linear-gradient(135deg,#92400e,#b45309)!important}
+.fab{position:fixed;right:16px;z-index:30;color:#fff;border:none;font-weight:700;padding:12px 17px;
+ box-shadow:0 6px 18px rgba(15,23,42,.35);animation:pop .3s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+#topFab{bottom:calc(18px + env(safe-area-inset-bottom,0px));display:none;background:linear-gradient(120deg,#2563eb,#6d28d9)}
+#backFab{bottom:calc(76px + env(safe-area-inset-bottom,0px));display:none;background:linear-gradient(120deg,#ea580c,#db2777)}
+.count{font-size:12.5px;color:var(--mut);margin:2px 0 10px}
+.sortRow{display:flex;align-items:center;gap:7px;margin:2px 0 10px;flex-wrap:wrap}
+.sortRow .lbl{font-size:13px;font-weight:700;color:#33415e;display:inline-flex;align-items:center;gap:6px}
+.sortRow .lbl svg{width:17px;height:17px}
+.sortSeg{display:flex;background:#e2e8f0;border-radius:999px;padding:3px}
+.sortSeg button{border:none;background:transparent;font-weight:700;color:#475569;padding:6px 15px}
+.sortSeg button.on{background:linear-gradient(120deg,#2563eb,#6d28d9);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.4)}
+.tag.date{background:#dbeafe;color:#1e40af}
+.tag.nodate{background:#fee2e2;color:#991b1b}
+h3.secTitle{margin:4px 0 9px;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span id="appIcon"></span><span id="appTitle">Ilmu Hukum Indonesia</span></h1>
+  <div class="sub" id="appSub"></div>
+  <div id="verInfo"></div>
+  <div class="row">
+    <button id="updateBtn"><span class="spin">⟳</span><span id="updateLbl"></span></button>
+    <div class="lang"><button id="langId">ID</button><button id="langEn">EN</button></div>
+  </div>
+  <div id="updStatus"></div>
+  <input id="search" type="search" autocomplete="off">
+</header>
+<main id="main"></main>
+<button class="fab" id="backFab"></button>
+<button class="fab" id="topFab"></button>
+<script src="data.js"></script>
+<script>
+var D=window.DATA, lang=localStorage.getItem('ih-lang')||'id';
+var tab='semua', query='', detail=null, savedScroll=0;
+var sortDir=localStorage.getItem('ih-sort')==='old'?'old':'new';
+var localItems=[];
+try{localItems=JSON.parse(localStorage.getItem('ih-local-items')||'[]')}catch(e){localItems=[]}
+function feedAll(){
+ var seen={},out=[];
+ localItems.concat(D.feed).forEach(function(x){
+   var k=(x.url||x.title||x.id)+'';
+   if(seen[k])return;seen[k]=1;out.push(x);
+ });
+ return out;
+}
+var ICONS={
+ scales:'<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M8 21h8M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6zm14 0l-2.5 6a3.5 3.5 0 0 0 5 0L19 6z" fill="#fbbf24" stroke="none"/><circle cx="12" cy="4" r="1.4" fill="#fbbf24" stroke="none"/></svg>',
+ gavel:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 6l5 5M9.5 3.5l7 7M6 7l7 7M3 21h9"/><path d="M11 11l-6.5 6.5a2.1 2.1 0 0 0 3 3L14 14"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 4a2 2 0 0 1 2-2h14v18H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2h14"/></svg>',
+ court:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21v-8m4.5 8v-8m5 8v-8M19 21v-8M2 13l10-8 10 8z"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg>',
+ rings:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="15" r="6"/><circle cx="15" cy="15" r="6"/><path d="M12 3l-2 3h4z" fill="#fff"/></svg>',
+ mosque:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5zM5 21v-9h14v9M3 21h18M12 3V1.5M10 21v-4a2 2 0 0 1 4 0v4"/></svg>',
+ fish:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-4.5 7-7 11-7 3 0 5 1.5 7 3-1 1-1.5 2.5-1.5 4S20 16 21 17c-2 1.5-4 3-7 3-4 0-8-2.5-11-7z"/><circle cx="16.5" cy="10.5" r="1" fill="#fff"/></svg>',
+ caseI:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/></svg>'
+};
+document.getElementById('appIcon').innerHTML=ICONS.scales;
+var T={
+ id:{sub:'Referensi hukum Indonesia — KUHP/KUHAP baru, putusan, studi kasus sampai inkracht',
+  update:'Update data terbaru', search:'Cari pasal, kata kunci, nomor perkara… (mis. Pasal 476, maling, cerai)',
+  snap:'Data awal per '+D.snapshotLabelId+'. Ketuk tombol Update untuk mengambil aplikasi dan data terbaru dari server update GitHub serta berita resmi langsung dari HP ini — tanpa install ulang. Update harian penuh juga berjalan di versi Space pukul 07.46 WITA.',
+  unofficial:'Teks Bahasa Indonesia adalah teks yang berwenang. Versi English adalah terjemahan tidak resmi (unofficial translation).',
+  back:'← Kembali', top:'↑ Kembali ke atas', results:'item', source:'Sumber', openSource:'Buka sumber resmi',
+  ink:'INKRACHT', belum:'Belum inkracht — masih upaya hukum', unv:'Status inkracht belum terverifikasi', isNew:'BARU',
+  facts:'Fakta', demand:'Tuntutan kejaksaan', verdict:'Amar putusan', consid:'Pertimbangan hakim',
+  lesson:'Pelajaran hukum', timeline:'Lini masa perkara', basis:'Dasar status inkracht', exec:'Eksekusi',
+  article:'Pasal terkait', court:'Pengadilan', date:'Tanggal putusan', published:'Terbit', status:'Status proses',
+  handling:'Institusi yang menangani', attention:'Mengapa menjadi perhatian publik', fetched:'Diambil',
+  presump:'Asas praduga tak bersalah berlaku: seseorang belum dinyatakan bersalah sebelum putusan berkekuatan hukum tetap (inkracht).',
+  noEn:'Teks asli Bahasa Indonesia dari sumber resmi; terjemahan English untuk item baru ini belum tersedia.',
+  tabs:{semua:'Semua',putusan:'Putusan Terbaru',berita:'Berita Hukum',viral:'Kasus Viral',kasus:'Studi Kasus',tuntutan:'Tuntutan',kajian:'Kajian',peraturan:'Peraturan'},
+  cats:{kuhp:'KUHP / Pidana',kuhap:'KUHAP',peradilan:'Peradilan / MA-MK',perdata:'Perdata',perikanan:'Perikanan',islam:'Hukum Islam',perkawinan:'Pernikahan'},
+  guideTitle:'Panduan bidang hukum',
+  st1:'Tahap 1/2: memeriksa server update GitHub…', st1cur:'Tahap 1/2: aplikasi & data sudah versi terbaru.',
+  st1upd:'Tahap 1/2: versi baru terunduh & terverifikasi, memuat ulang aplikasi…',
+  st1err:'Tahap 1/2: server update belum terjangkau ('+ '{msg}' +'). Lanjut mengambil berita resmi.',
+  st2:'Tahap 2/2: mengambil berita terbaru dari sumber resmi…',
+  stDone:'Selesai. {detail}',
+  newItems:'{n} item baru', noNew:'tidak ada item baru', failed:'gagal ({msg})',
+  lastUpd:'Update terakhir', ver:'Versi aplikasi', dataVer:'Data', builtin:'bawaan APK', fromUpdate:'hasil auto-update',
+  sortBy:'Urutkan tanggal', newest:'Terbaru', oldest:'Terlama', noDate:'Tanggal tidak tersedia',
+  noBridge:'Jembatan update tidak tersedia di tampilan ini; buka dari aplikasi Android-nya.'},
+ en:{sub:'Indonesian law reference — new KUHP/KUHAP, decisions, case studies to finality (inkracht)',
+  update:'Update latest data', search:'Search article, keyword, case number… (e.g. Article 476, theft, divorce)',
+  snap:'Initial data as of '+D.snapshotLabelEn+'. Tap Update to fetch the latest app and data from the GitHub update server plus official news directly on this phone — no reinstall needed. The full daily update also runs in the Space version at 07.46 WITA.',
+  unofficial:'The Indonesian text is authoritative. The English version is an unofficial translation.',
+  back:'← Back', top:'↑ Back to top', results:'items', source:'Source', openSource:'Open official source',
+  ink:'FINAL AND BINDING (INKRACHT)', belum:'Not yet final — remedies pending', unv:'Finality status not yet verified', isNew:'NEW',
+  facts:'Facts', demand:'Prosecution demand', verdict:'Verdict (amar)', consid:'Judicial considerations',
+  lesson:'Legal lesson', timeline:'Case timeline', basis:'Basis of finality status', exec:'Execution',
+  article:'Related articles', court:'Court', date:'Decision date', published:'Published', status:'Process status',
+  handling:'Handling institution', attention:'Why it drew public attention', fetched:'Fetched',
+  presump:'The presumption of innocence applies: a person is not declared guilty before a final and binding decision (inkracht).',
+  noEn:'Original Indonesian text from the official source; an English translation for this new item is not yet available.',
+  tabs:{semua:'All',putusan:'Latest Decisions',berita:'Legal News',viral:'Viral Cases',kasus:'Case Studies',tuntutan:'Demands',kajian:'Studies',peraturan:'Regulations'},
+  cats:{kuhp:'KUHP / Criminal',kuhap:'KUHAP / Procedure',peradilan:'Judiciary / MA-MK',perdata:'Civil Law',perikanan:'Fisheries',islam:'Islamic Law',perkawinan:'Marriage'},
+  guideTitle:'Legal fields guide',
+  st1:'Stage 1/2: checking the GitHub update server…', st1cur:'Stage 1/2: app & data are already the latest version.',
+  st1upd:'Stage 1/2: new version downloaded & verified, reloading the app…',
+  st1err:'Stage 1/2: update server not reachable yet ({msg}). Continuing with official news.',
+  st2:'Stage 2/2: fetching the latest news from official sources…',
+  stDone:'Done. {detail}',
+  newItems:'{n} new items', noNew:'no new items', failed:'failed ({msg})',
+  lastUpd:'Last update', ver:'App version', dataVer:'Data', builtin:'built into the APK', fromUpdate:'from auto-update',
+  sortBy:'Sort by date', newest:'Newest', oldest:'Oldest', noDate:'Date not available',
+  noBridge:'The update bridge is not available in this view; open it from the Android app.'}
+};
+var GUIDE=[
+ {icon:'gavel',id:['KUHP Baru','UU No. 1 Tahun 2023 tentang KUHP, berlaku mulai 2 Januari 2026. Contoh padanan: pencurian pada Pasal 476.'],en:['New Criminal Code (KUHP)','Law No. 1 of 2023 on the Criminal Code, in force from 2 January 2026. Example: theft under Article 476.']},
+ {icon:'book',id:['KUHAP Baru','UU No. 20 Tahun 2025 tentang KUHAP dan UU No. 1 Tahun 2026 tentang Penyesuaian Pidana, berlaku mulai 2 Januari 2026.'],en:['New Criminal Procedure Code (KUHAP)','Law No. 20 of 2025 on Criminal Procedure and Law No. 1 of 2026 on Criminal Adjustment, in force from 2 January 2026.']},
+ {icon:'court',id:['Peradilan & Mahkamah Agung','Kekuasaan kehakiman, peradilan umum/agama/TUN/militer, serta tata cara kasasi dan peninjauan kembali di Mahkamah Agung.'],en:['Judiciary & Supreme Court','Judicial power, general/religious/administrative/military courts, and cassation and judicial review (PK) before the Mahkamah Agung.']},
+ {icon:'doc',id:['Perdata','KUHPerdata (BW), HIR/RBg, wanprestasi, perbuatan melawan hukum, dan e-Court.'],en:['Civil Law','Civil Code (BW), HIR/RBg procedure, breach of contract, unlawful acts, and e-Court.']},
+ {icon:'rings',id:['Pernikahan','UU Perkawinan, syarat dan pencatatan, dispensasi kawin, harta bersama, perceraian, iddah, nafkah, dan hadhanah.'],en:['Marriage','Marriage Law, requirements and registration, marriage dispensation, joint property, divorce, iddah, maintenance, and child custody (hadhanah).']},
+ {icon:'mosque',id:['Hukum Islam','Kompilasi Hukum Islam, zakat, wakaf, haji/umrah, ekonomi dan perbankan syariah, fatwa DSN-MUI sebagai referensi.'],en:['Islamic Law','Compilation of Islamic Law (KHI), zakat, wakaf, hajj/umrah, sharia economy and banking, DSN-MUI fatwas as reference.']},
+ {icon:'fish',id:['Perikanan','UU Perikanan, tindak pidana perikanan, dan pengadilan perikanan.'],en:['Fisheries','Fisheries Law, fisheries crimes, and the fisheries court.']},
+ {icon:'caseI',id:['Studi Kasus Inkracht','Setiap studi kasus dilacak dari tuntutan, putusan tingkat pertama, banding, kasasi, sampai berkekuatan hukum tetap.'],en:['Case Studies to Finality','Each case study is tracked from the prosecution demand through first instance, appeal, and cassation to final and binding status.']}
+];
+var TABCOL={semua:'#334155',putusan:'#6d28d9',berita:'#0284c7',viral:'#e11d48',kasus:'#b45309',tuntutan:'#b91c1c',kajian:'#0f766e',peraturan:'#15803d'};
+var SYN={maling:['pencurian','476','theft'],curi:['pencurian','theft'],theft:['pencurian','476'],cerai:['perceraian','divorce','talak','gugat'],divorce:['perceraian','cerai'],nikah:['perkawinan','pernikahan','marriage'],marriage:['perkawinan','pernikahan'],kawin:['perkawinan','dispensasi'],korupsi:['korupsi','tipikor'],hoaks:['hoaks','berita bohong'],judi:['judi','perjudian'],narkoba:['narkotika','narkoba']};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pick(o,base){return o[base+(lang==='en'?'En':'Id')]||o[base]||''}
+function inkTag(s){var t=T[lang];if(s==='inkracht')return '<span class="tag ink">'+t.ink+'</span>';if(s==='belum')return '<span class="tag belum">'+t.belum+'</span>';return '<span class="tag unv">'+t.unv+'</span>'}
+function match(text,q){if(!q)return true;text=text.toLowerCase();var terms=[q];(SYN[q]||[]).forEach(function(s){terms.push(s)});return terms.some(function(x){return text.indexOf(x)>-1})||q.split(/\s+/).every(function(w){return text.indexOf(w)>-1})}
+function feedText(x){return [x.title,x.titleId,x.titleEn,x.caseNumber,x.relatedArticle,x.court,x.source,x.snippetId,x.snippetEn,x.caseCategory].join(' ')}
+function caseText(c){return [c.title,c.titleId,c.titleEn,c.caseNumber,c.article,c.court,c.category,c.factsId,c.factsEn,c.verdictId,c.verdictEn].join(' ')}
+var MONTHS={januari:0,februari:1,maret:2,april:3,mei:4,juni:5,juli:6,agustus:7,september:8,oktober:9,november:10,desember:11,
+ january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11,
+ jan:0,feb:1,mar:2,apr:3,jun:5,jul:6,agu:7,aug:7,sep:8,okt:9,oct:9,nov:10,des:11,dec:11};
+function parseDate(v){
+ if(!v)return null;v=String(v).trim();if(!v)return null;
+ var m=v.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);
+ if(m){var d=new Date(+m[1],+m[2]-1,+(m[3]||1));return isNaN(d)?null:d}
+ m=v.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
+ if(m){var d2=new Date(+m[3],+m[2]-1,+m[1]);return isNaN(d2)?null:d2}
+ m=v.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+ if(m&&MONTHS[m[2]]!==undefined){var d3=new Date(+m[3],MONTHS[m[2]],+m[1]);return isNaN(d3)?null:d3}
+ m=v.toLowerCase().match(/([a-z]+)\s+(\d{1,2}),?\s+(\d{4})/);
+ if(m&&MONTHS[m[1]]!==undefined){var d4=new Date(+m[3],MONTHS[m[1]],+m[2]);return isNaN(d4)?null:d4}
+ var d5=new Date(v);return isNaN(d5)?null:d5;
+}
+function itemDate(o){return parseDate(o.decisionDate)||parseDate(o.publishedAt)||(o.isNew?parseDate(o.fetchedAt):null)}
+function sortByDate(list){
+ return list.map(function(o,i){return{o:o,i:i,d:itemDate(o)}})
+  .sort(function(a,b){
+    if(!a.d&&!b.d)return a.i-b.i;
+    if(!a.d)return 1;
+    if(!b.d)return -1;
+    var diff=sortDir==='old'?a.d-b.d:b.d-a.d;
+    return diff!==0?diff:a.i-b.i;
+  }).map(function(x){return x.o});
+}
+function fmtDate(o){
+ var d=itemDate(o);if(!d)return '';
+ var bl=lang==='en'
+  ?['January','February','March','April','May','June','July','August','September','October','November','December']
+  :['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ return d.getDate()+' '+bl[d.getMonth()]+' '+d.getFullYear();
+}
+function dateTag(o){
+ var f=fmtDate(o);
+ return f?'<span class="tag date">\uD83D\uDCC5 '+esc(f)+'</span>'
+         :'<span class="tag nodate">'+esc(T[lang].noDate)+'</span>';
+}
+function verInfoText(){
+ var t=T[lang],v=null;
+ try{if(window.AndroidBridge)v=JSON.parse(AndroidBridge.versionInfo())}catch(e){}
+ if(!v)v={appVersion:'1.2',bundleVersion:'1.2.0',dataVersion:D.dataVersion||'',source:'builtin'};
+ var last=localStorage.getItem('ih-last-update');
+ return t.ver+' '+v.appVersion+' · bundle '+v.bundleVersion+' · '+t.dataVer+' '+v.dataVersion
+   +' ('+(v.source==='update'?t.fromUpdate:t.builtin)+')'
+   +(last?' · '+t.lastUpd+': '+last:'');
+}
+function render(){
+ var t=T[lang],ALL=feedAll();
+ document.getElementById('appSub').textContent=t.sub;
+ document.getElementById('updateLbl').textContent=t.update;
+ document.getElementById('search').placeholder=t.search;
+ document.getElementById('langId').className=lang==='id'?'on':'';
+ document.getElementById('langEn').className=lang==='en'?'on':'';
+ document.getElementById('backFab').textContent=t.back;
+ document.getElementById('topFab').textContent=t.top;
+ document.getElementById('verInfo').textContent=verInfoText();
+ var m=document.getElementById('main');
+ if(detail){m.innerHTML=detailHtml(detail);document.getElementById('backFab').style.display='block';window.scrollTo(0,0);return}
+ document.getElementById('backFab').style.display='none';
+ var q=query.trim().toLowerCase();
+ var feed=ALL.filter(function(x){return (tab==='semua'||x.category===tab)&&match(feedText(x),q)});
+ var cases=(tab==='semua'||tab==='kasus')?D.cases.filter(function(c){return match(caseText(c),q)}):[];
+ var h='<div class="banner">'+esc(t.snap)+'<br>'+esc(t.unofficial)+'</div>';
+ if(!q&&tab==='semua'){
+   h+='<h3 class="secTitle">'+esc(t.guideTitle)+'</h3><div class="guide">';
+   GUIDE.forEach(function(g,i){var x=g[lang];
+     h+='<div class="card g'+i+'" style="--d:'+i+'"><h3>'+ICONS[g.icon]+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>'});
+   h+='</div>';
+ }
+ h+='<div class="chips">'+Object.keys(t.tabs).map(function(k){
+   var n=k==='semua'?ALL.length+D.cases.length:(k==='kasus'?D.cases.length:ALL.filter(function(x){return x.category===k}).length);
+   return '<button data-tab="'+k+'" class="'+(tab===k?'on':'')+'" style="background:'+TABCOL[k]+'">'+esc(t.tabs[k])+' ('+n+')</button>'}).join('')+'</div>';
+ h+='<div class="sortRow"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+   +esc(t.sortBy)+':</span><div class="sortSeg">'
+   +'<button data-sort="new" class="'+(sortDir==='new'?'on':'')+'">'+esc(t.newest)+'</button>'
+   +'<button data-sort="old" class="'+(sortDir==='old'?'on':'')+'">'+esc(t.oldest)+'</button>'
+   +'</div></div>';
+ h+='<div class="count">'+(feed.length+cases.length)+' '+t.results+'</div>';
+ var merged=sortByDate(cases.map(function(c){return{kind:'case',o:c}})
+   .concat(feed.map(function(x){return{kind:'feed',o:x}}))
+   .map(function(w){w.o.__kind=w.kind;return w.o}));
+ var di=0;
+ merged.forEach(function(o){if(o.__kind==='case'){var c=o;
+   h+='<div class="card" style="--d:'+Math.min(di++,12)+';border-left-color:#b45309" data-case="'+c.id+'"><h3>'+esc(pick(c,'title'))+'</h3><div class="meta">'
+     +inkTag(c.inkrachtStatus)+'<span class="tag">'+esc(t.cats[c.category]||c.category)+'</span>'
+     +esc(c.caseNumber||'')+(c.court?' · '+esc(c.court):'')+'<br>'+dateTag(c)
+     +(c.article?'<br>'+esc(t.article)+': '+esc(c.article):'')+'</div>'
+     +'<div class="snip">'+esc(pick(c,'facts'))+'</div></div>';
+ }else{var x=o;
+   h+='<div class="card" style="--d:'+Math.min(di++,12)+';border-left-color:'+(TABCOL[x.category]||'#94a3b8')+'" data-feed="'+esc(x.id)+'"><h3>'+esc(pick(x,'title'))+'</h3><div class="meta">'
+     +(x.isNew?'<span class="tag new">'+t.isNew+'</span>':'')
+     +'<span class="tag" style="background:'+(TABCOL[x.category]||'#64748b')+';color:#fff">'+esc(t.tabs[x.category]||x.category)+'</span>'
+     +(x.caseCategory?'<span class="tag">'+esc(t.cats[x.caseCategory]||x.caseCategory)+'</span>':'')
+     +esc(x.caseNumber||'')+(x.court?' · '+esc(x.court):'')
+     +'<br>'+dateTag(x)
+     +(x.isNew&&x.fetchedAt?' · '+esc(t.fetched)+' '+esc(x.fetchedAt):'')
+     +(x.relatedArticle?'<br>'+esc(t.article)+': '+esc(x.relatedArticle):'')
+     +(x.source?'<br>'+esc(t.source)+': '+esc(x.source):'')+'</div>'
+     +'<div class="snip">'+esc(pick(x,'snippet'))+'</div></div>';
+ }});
+ m.innerHTML=h;
+ m.querySelectorAll('[data-sort]').forEach(function(b){b.onclick=function(){sortDir=b.getAttribute('data-sort');localStorage.setItem('ih-sort',sortDir);render()}});
+ m.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){tab=b.getAttribute('data-tab');render()}});
+ m.querySelectorAll('[data-case]').forEach(function(el){el.onclick=function(){savedScroll=window.scrollY;detail={kind:'case',id:el.getAttribute('data-case')};render()}});
+ m.querySelectorAll('[data-feed]').forEach(function(el){el.onclick=function(){savedScroll=window.scrollY;detail={kind:'feed',id:el.getAttribute('data-feed')};render()}});
+}
+function sec(title,body){return body?'<h4>'+esc(title)+'</h4><p>'+esc(body)+'</p>':''}
+function timelineHtml(c){
+ var tl=c['timeline'+(lang==='en'?'En':'Id')]||c.timelineId;
+ if(!tl||!tl.length)return '';
+ var h='<h4>'+esc(T[lang].timeline)+'</h4>';
+ tl.forEach(function(s){
+   h+='<div class="card"><h3>'+esc(s.stage||'')+'</h3><div class="meta">'
+     +esc(s.caseNumber||'')+(s.court?' · '+esc(s.court):'')+(s.date?' · '+esc(s.date):'')+'</div>'
+     +(s.amar?'<p style="font-size:14px;line-height:1.55;margin:4px 0">'+esc(s.amar)+'</p>':'')
+     +(s.sourceUrl?'<a href="'+esc(s.sourceUrl)+'">'+esc(T[lang].openSource)+'</a>':'')+'</div>';
+ });
+ return h;
+}
+function detailHtml(d){
+ var t=T[lang],h='<div class="detail">';
+ if(d.kind==='case'){
+   var c=D.cases.filter(function(x){return String(x.id)===String(d.id)})[0];if(!c)return '';
+   h+='<h2>'+esc(pick(c,'title'))+'</h2><div class="meta">'+inkTag(c.inkrachtStatus)
+     +'<span class="tag">'+esc(t.cats[c.category]||c.category)+'</span><br>'
+     +esc(c.caseNumber||'')+(c.court?'<br>'+esc(t.court)+': '+esc(c.court):'')
+     +(c.decisionDate?'<br>'+esc(t.date)+': '+esc(c.decisionDate):'')
+     +(c.article?'<br>'+esc(t.article)+': '+esc(c.article):'')+'</div>'
+     +sec(t.facts,pick(c,'facts'))+sec(t.demand,pick(c,'demand'))+sec(t.verdict,pick(c,'verdict'))
+     +sec(t.consid,pick(c,'consideration'))+timelineHtml(c)
+     +sec(t.basis,pick(c,'inkrachtBasis'))+sec(t.exec,pick(c,'executionStatus'))+sec(t.lesson,pick(c,'lesson'));
+   if(c.sourceUrl)h+='<p><a href="'+esc(c.sourceUrl)+'">'+esc(t.openSource)+(c.sourceLabel?' ('+esc(c.sourceLabel)+')':'')+'</a></p>';
+ }else{
+   var x=feedAll().filter(function(y){return String(y.id)===String(d.id)})[0];if(!x)return '';
+   h+='<h2>'+esc(pick(x,'title'))+'</h2><div class="meta">'
+     +(x.isNew?'<span class="tag new">'+t.isNew+'</span>':'')
+     +'<span class="tag" style="background:'+(TABCOL[x.category]||'#64748b')+';color:#fff">'+esc(t.tabs[x.category]||x.category)+'</span>'
+     +(x.caseCategory?'<span class="tag">'+esc(t.cats[x.caseCategory]||x.caseCategory)+'</span>':'')+'<br>'
+     +esc(x.caseNumber||'')+(x.court?'<br>'+esc(t.court)+': '+esc(x.court):'')
+     +(x.decisionDate?'<br>'+esc(t.date)+': '+esc(x.decisionDate):'')
+     +(x.publishedAt?'<br>'+esc(t.published)+': '+esc(x.publishedAt):'')
+     +(x.isNew&&x.fetchedAt?'<br>'+esc(t.fetched)+': '+esc(x.fetchedAt):'')
+     +(x.relatedArticle?'<br>'+esc(t.article)+': '+esc(x.relatedArticle):'')
+     +(x.processStatus?'<br>'+esc(t.status)+': '+esc(x.processStatus):'')
+     +(x.handlingBody?'<br>'+esc(t.handling)+': '+esc(x.handlingBody):'')
+     +(x.source?'<br>'+esc(t.source)+': '+esc(x.source):'')+'</div>'
+     +sec(t.attention,x.attention)+'<p>'+esc(pick(x,'snippet'))+'</p>';
+   if(lang==='en'&&x.isNew&&!x.titleEn)h+='<div class="banner">'+esc(t.noEn)+'</div>';
+   if(x.category==='viral'||x.category==='berita')h+='<div class="banner">'+esc(t.presump)+'</div>';
+   if(x.url)h+='<p><a href="'+esc(x.url)+'">'+esc(t.openSource)+'</a></p>';
+ }
+ return h+'</div>';
+}
+/* ---------- Update: tahap 1 server update, tahap 2 sumber resmi ---------- */
+var SOURCES=[
+ {name:'MARINews Mahkamah Agung',url:'https://marinews.mahkamahagung.go.id/berita',
+  base:'https://marinews.mahkamahagung.go.id',pattern:/\/berita\/[a-z0-9][a-z0-9-]{8,}/i,category:'berita'},
+ {name:'Tribratanews Polri (Hukum)',url:'https://tribratanews.polri.go.id/category/hukum',
+  base:'https://tribratanews.polri.go.id',pattern:/\/article\/[a-z0-9][a-z0-9-]{8,}/i,category:'berita'},
+ {name:'Mahkamah Konstitusi (Putusan)',url:'https://www.mkri.id/perkara/persidangan/putusan?jenis=PUU&perPage=50&page=1',
+  base:'https://www.mkri.id',pattern:/putusan|perkara/i,category:'berita'}
+];
+function decodeEnt(s){
+ return s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'")
+  .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ')
+  .replace(/&#(\d+);/g,function(m,n){return String.fromCharCode(+n)});
+}
+function parseAnchors(html,src){
+ var out=[],seen={},re=/<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,m;
+ while((m=re.exec(html))!==null&&out.length<25){
+   var href=m[1].trim();
+   if(!src.pattern.test(href))continue;
+   if(href.indexOf('http')!==0)href=src.base+(href.charAt(0)==='/'?href:'/'+href);
+   href=href.split('#')[0];
+   var title=decodeEnt(m[2].replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim();
+   if(title.length<25||title.length>220)continue;
+   if(/^(beranda|home|login|masuk|daftar|selengkapnya|read more)/i.test(title))continue;
+   if(seen[href])continue;seen[href]=1;
+   out.push({title:title,url:href});
+ }
+ return out;
+}
+var fetchCbs={},cbSeq=0;
+window.__fetchCb=function(id,ok,status,body){
+ var cb=fetchCbs[id];delete fetchCbs[id];if(cb)cb(ok,status,body);
+};
+window.__updateCb=function(id,json){
+ var cb=fetchCbs[id];delete fetchCbs[id];
+ if(cb){try{cb(JSON.parse(json))}catch(e){cb({status:'error',message:String(e)})}}
+};
+function setStatus(lines){document.getElementById('updStatus').textContent=lines.join('\n')}
+function todayLabel(){
+ var d=new Date(),bl=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ return d.getDate()+' '+bl[d.getMonth()]+' '+d.getFullYear()+' '+('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2);
+}
+function scrapeNews(lines,done){
+ var t=T[lang],idx=0,totalNew=0;
+ lines.push(t.st2);setStatus(lines);
+ function next(){
+   if(idx>=SOURCES.length){
+     localStorage.setItem('ih-last-update',todayLabel());
+     lines[lines.length-1]=t.stDone.replace('{detail}',
+       SOURCES.map(function(s){return s.name+': '+s._res}).join(' · '));
+     setStatus(lines);render();done(totalNew);return;
+   }
+   var src=SOURCES[idx++],id='f'+(++cbSeq);
+   fetchCbs[id]=function(ok,status,body){
+     if(!ok){src._res=t.failed.replace('{msg}',String(body).slice(0,80));next();return}
+     var found=parseAnchors(body,src),known={},added=0;
+     feedAll().forEach(function(x){if(x.url)known[x.url]=1;if(x.title)known['t:'+x.title.toLowerCase()]=1});
+     found.forEach(function(f){
+       if(known[f.url]||known['t:'+f.title.toLowerCase()])return;
+       localItems.unshift({id:'loc-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),
+         category:src.category,caseCategory:'',caseNumber:'',court:'',decisionDate:'',
+         publishedAt:'',relatedArticle:'',processStatus:'',handlingBody:'',attention:'',
+         source:src.name,url:f.url,title:f.title,titleId:f.title,titleEn:'',
+         snippetId:'',snippetEn:'',isNew:true,fetchedAt:todayLabel()});
+       added++;
+     });
+     if(localItems.length>400)localItems=localItems.slice(0,400);
+     try{localStorage.setItem('ih-local-items',JSON.stringify(localItems))}catch(e){}
+     totalNew+=added;
+     src._res=added>0?t.newItems.replace('{n}',added):t.noNew;
+     next();
+   };
+   AndroidBridge.fetchUrl(src.url,id);
+ }
+ next();
+}
+function runUpdate(){
+ var t=T[lang],btn=document.getElementById('updateBtn');
+ if(!window.AndroidBridge){setStatus([t.noBridge]);return}
+ btn.disabled=true;btn.classList.add('busy');
+ var lines=[t.st1];setStatus(lines);
+ var id='u'+(++cbSeq);
+ fetchCbs[id]=function(res){
+   if(res.status==='updated'){
+     lines[0]=t.st1upd+' (bundle '+res.bundleVersion+', data '+res.dataVersion+')';
+     setStatus(lines);
+     localStorage.setItem('ih-pending-news','1');
+     setTimeout(function(){AndroidBridge.reloadApp()},900);
+     return;
+   }
+   lines[0]=res.status==='current'?t.st1cur
+     :t.st1err.replace('{msg}',String(res.message||'').slice(0,80));
+   scrapeNews(lines,function(){btn.disabled=false;btn.classList.remove('busy')});
+ };
+ AndroidBridge.checkUpdate(id);
+}
+document.getElementById('updateBtn').onclick=runUpdate;
+document.getElementById('search').addEventListener('input',function(e){query=e.target.value;detail=null;render()});
+document.getElementById('langId').onclick=function(){lang='id';localStorage.setItem('ih-lang',lang);render()};
+document.getElementById('langEn').onclick=function(){lang='en';localStorage.setItem('ih-lang',lang);render()};
+document.getElementById('backFab').onclick=function(){detail=null;render();window.scrollTo(0,savedScroll)};
+document.getElementById('topFab').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+window.addEventListener('scroll',function(){document.getElementById('topFab').style.display=window.scrollY>500?'block':'none'});
+render();
+if(localStorage.getItem('ih-pending-news')==='1'&&window.AndroidBridge){
+ localStorage.removeItem('ih-pending-news');
+ var btn=document.getElementById('updateBtn');btn.disabled=true;btn.classList.add('busy');
+ scrapeNews([T[lang].st1upd],function(){btn.disabled=false;btn.classList.remove('busy')});
+}
+</script>
+</body>
+</html>
