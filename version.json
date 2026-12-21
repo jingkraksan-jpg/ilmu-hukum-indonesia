@@ -1,9 +1,9 @@
 {
   "app": "Ilmu Hukum Indonesia",
   "bundleVersion": "1.6.0",
-  "dataVersion": "2026-12-21.0113",
-  "releasedAt": "2026-12-21T07:59:00.315011+08:00",
-  "notes": "Studi kasus rekening PPATK, Gibran, Saran Ahli Hukum semua studi kasus",
+  "dataVersion": "2026-12-21.0928",
+  "releasedAt": "2026-12-21T09:28:36.453500+08:00",
+  "notes": "Update data harian 21 Des 2026: refresh Space, 105 studi kasus Saran Ahli Hukum ID+EN, entri permintaan 900001-900009 dipertahankan.",
   "files": [
     {
       "name": "index.html",
@@ -12,8 +12,8 @@
     },
     {
       "name": "data.js",
-      "sha256": "45c1c94d835095c7d2d0217d61c899c7681e9be6338fba2f1bd1b31e9c29c87d",
-      "size": 1437793
+      "sha256": "4a24b4b5621b33a94d326e38bd3becb36ac49a9700ed83557d08aea259fcecec",
+      "size": 1557200
     }
   ]
 }
