@@ -1,9 +1,9 @@
 {
   "app": "Ilmu Hukum Indonesia",
   "bundleVersion": "1.6.0",
-  "dataVersion": "2026-12-22.0959",
-  "releasedAt": "2026-12-22T10:56:14.706591+08:00",
-  "notes": "Update data harian 22 Des 2026: refresh Space, 380 feed, 116 studi kasus Saran Ahli Hukum ID+EN, terjemahan ID/EN tuntas, entri permintaan 900001-900009 dipertahankan.",
+  "dataVersion": "2026-12-22.2255",
+  "releasedAt": "2026-12-22T22:55:34.164114+08:00",
+  "notes": "Permintaan pengguna 22 Des 2026: retribusi daerah (UU HKPD/PP 35/2023) dan restitusi anak korban TPPO (UU 21/2007, PP 43/2017, studi kasus PN Banda Aceh); 382 feed, 116 studi kasus Saran Ahli Hukum ID+EN, terjemahan ID/EN tuntas, entri permintaan 900001-900011.",
   "files": [
     {
       "name": "index.html",
@@ -12,8 +12,8 @@
     },
     {
       "name": "data.js",
-      "sha256": "c3177c0f450fd2bf6088f7af3fa1cc54916db0ae2b9a77588fa9e10cca027775",
-      "size": 1753864
+      "sha256": "e3dae93f059248c2d38a9498f7af33ac62c43c1740cdebe9597cb11742d858fc",
+      "size": 1765984
     }
   ]
 }
