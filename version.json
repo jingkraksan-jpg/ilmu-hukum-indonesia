@@ -1,9 +1,9 @@
 {
   "app": "Ilmu Hukum Indonesia",
   "bundleVersion": "1.6.0",
-  "dataVersion": "2026-12-22.2307",
-  "releasedAt": "2026-12-22T23:08:14.931609+08:00",
-  "notes": "Permintaan pengguna 22 Des 2026: perkosa/perkosaan Pasal 473 KUHP baru, UU TPKS, studi kasus PT Pekanbaru 111/PID.SUS/2026/PT PBR; 384 feed, 116 studi kasus Saran Ahli Hukum ID+EN, terjemahan ID/EN tuntas, entri permintaan 900001-900013.",
+  "dataVersion": "2026-12-23.0945",
+  "releasedAt": "2026-12-23T10:36:25.178707+08:00",
+  "notes": "Update data harian 23 Des 2026: 409 feed (putusan 121, peraturan 103, berita 76, tuntutan 53, kajian 52, viral 4), 120 studi kasus Saran Ahli Hukum ID+EN, terjemahan ID/EN tuntas, entri permintaan 900001-900013 dipertahankan.",
   "files": [
     {
       "name": "index.html",
@@ -12,8 +12,8 @@
     },
     {
       "name": "data.js",
-      "sha256": "5aba6139028515a8a3f7c9e24ad52f63340059fbfb6243d0e2d65681c2786f9a",
-      "size": 1772946
+      "sha256": "25b52edf670b09577f503fdce267c021211393329c301a46d6a6e8b475020da3",
+      "size": 1864200
     }
   ]
 }
