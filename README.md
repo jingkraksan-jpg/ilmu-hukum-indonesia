@@ -6,6 +6,7 @@ APK memeriksa `version.json`, mengunduh `index.html` + `data.js`, dan memverifik
 - `version.json` — manifest versi bundle/data + SHA-256
 - `index.html`, `data.js` — bundle aplikasi dan snapshot data referensi hukum
 - `data.json` — snapshot data yang sama dalam JSON
+- `wilayah.txt` — database wilayah Indonesia (38 provinsi, 416 kabupaten, 98 kota, 7.285 kecamatan, 83.762 desa/kelurahan; Kepmendagri 300.2.2-2430/2025, dataset cahyadsn/wilayah MIT); data yang sama tertanam di `data.js` agar APK lama menerimanya lewat Update aplikasi
 
 Data berasal dari sumber resmi/tepercaya; teks Bahasa Indonesia berwenang, English terjemahan tidak resmi. Tidak ada kredensial di repository ini.
 
