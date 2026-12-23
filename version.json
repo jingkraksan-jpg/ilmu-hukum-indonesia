@@ -1,19 +1,26 @@
 {
   "app": "Ilmu Hukum Indonesia",
-  "bundleVersion": "1.6.0",
-  "dataVersion": "2026-12-23.1944",
-  "releasedAt": "2026-12-23T19:44:51.270041+08:00",
-  "notes": "Permintaan 23 Des 2026 kategori Daerah & Perbatasan: Nunukan, Samarinda, Kaltim, Kaltara + studi kasus PN Nunukan dan PT Samarinda; 415 feed, 120 studi kasus Saran Ahli Hukum ID+EN, entri permintaan 900001-900019 dipertahankan.",
+  "bundleVersion": "1.7.0",
+  "dataVersion": "2026-12-23.1956",
+  "releasedAt": "2026-12-24T01:40:14.808121+08:00",
+  "notes": "Bundle 1.7.0: tab Wilayah 91.599 (38 provinsi, 416 kabupaten, 98 kota, 7.285 kecamatan, 83.762 desa/kelurahan Kepmendagri 2025), data 2026-12-23.1956, 415 feed + 120 studi kasus Saran Ahli Hukum, entri permintaan 900001-900019 dipertahankan",
   "files": [
     {
       "name": "index.html",
-      "sha256": "eaaf778b355f84ccdb00c0383fe33a68d13fb3929a873a5e87756d825484d377",
-      "size": 47951
+      "sha256": "a19a5e6302bb42d8a679780620a65c361b6a3f1388a220ba2f03cebbc8ae4b99",
+      "size": 53388
     },
     {
       "name": "data.js",
-      "sha256": "98e7e3a3849ddec01cb376639c08366f42b39452646c2731215c7f437f976fb9",
-      "size": 1877952
+      "sha256": "affe2677485f6db48daa3c597a0527e06d26f978f00643c88fe1e4bee33f5589",
+      "size": 4184795
     }
-  ]
+  ],
+  "wilayahFile": {
+    "name": "wilayah.txt",
+    "sha256": "7a6f7dc88a5a814dddd49a470b0cd9442522c5d9eac60e83cc72f6ec7630ece8",
+    "size": 2215207,
+    "rows": 91599,
+    "source": "Kepmendagri No. 300.2.2-2430 Tahun 2025 (dataset cahyadsn/wilayah, MIT)"
+  }
 }
