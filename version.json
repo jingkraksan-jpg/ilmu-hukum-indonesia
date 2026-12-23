@@ -1,9 +1,9 @@
 {
   "app": "Ilmu Hukum Indonesia",
   "bundleVersion": "1.6.0",
-  "dataVersion": "2026-12-23.0945",
-  "releasedAt": "2026-12-23T10:36:25.178707+08:00",
-  "notes": "Update data harian 23 Des 2026: 409 feed (putusan 121, peraturan 103, berita 76, tuntutan 53, kajian 52, viral 4), 120 studi kasus Saran Ahli Hukum ID+EN, terjemahan ID/EN tuntas, entri permintaan 900001-900013 dipertahankan.",
+  "dataVersion": "2026-12-23.1944",
+  "releasedAt": "2026-12-23T19:44:51.270041+08:00",
+  "notes": "Permintaan 23 Des 2026 kategori Daerah & Perbatasan: Nunukan, Samarinda, Kaltim, Kaltara + studi kasus PN Nunukan dan PT Samarinda; 415 feed, 120 studi kasus Saran Ahli Hukum ID+EN, entri permintaan 900001-900019 dipertahankan.",
   "files": [
     {
       "name": "index.html",
@@ -12,8 +12,8 @@
     },
     {
       "name": "data.js",
-      "sha256": "25b52edf670b09577f503fdce267c021211393329c301a46d6a6e8b475020da3",
-      "size": 1864200
+      "sha256": "98e7e3a3849ddec01cb376639c08366f42b39452646c2731215c7f437f976fb9",
+      "size": 1877952
     }
   ]
 }
