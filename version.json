@@ -1,9 +1,9 @@
 {
   "app": "Ilmu Hukum Indonesia",
   "bundleVersion": "1.7.0",
-  "dataVersion": "2026-12-23.1956",
-  "releasedAt": "2026-12-24T01:40:14.808121+08:00",
-  "notes": "Bundle 1.7.0: tab Wilayah 91.599 (38 provinsi, 416 kabupaten, 98 kota, 7.285 kecamatan, 83.762 desa/kelurahan Kepmendagri 2025), data 2026-12-23.1956, 415 feed + 120 studi kasus Saran Ahli Hukum, entri permintaan 900001-900019 dipertahankan",
+  "dataVersion": "2026-12-24.0945",
+  "releasedAt": "2026-12-24T09:45:45.527743+08:00",
+  "notes": "Bundle 1.7.0 data 2026-12-24.0945: 433 feed (putusan 125, peraturan 107, berita 79, tuntutan 64, kajian 54, viral 4) + 124 studi kasus Saran Ahli Hukum ID+EN, wilayah 91.599, entri permintaan 900001-900019 dipertahankan",
   "files": [
     {
       "name": "index.html",
@@ -12,8 +12,8 @@
     },
     {
       "name": "data.js",
-      "sha256": "affe2677485f6db48daa3c597a0527e06d26f978f00643c88fe1e4bee33f5589",
-      "size": 4184795
+      "sha256": "a3656e2568c0a7f15f40e9474690c3930f83db10000ea5fc7c01e5452148ad57",
+      "size": 4263894
     }
   ],
   "wilayahFile": {
