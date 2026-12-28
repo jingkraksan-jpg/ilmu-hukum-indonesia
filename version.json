@@ -1,9 +1,9 @@
 {
   "app": "Ilmu Hukum Indonesia",
   "bundleVersion": "1.7.0",
-  "dataVersion": "2026-12-27.0934",
-  "releasedAt": "2026-12-27T09:34:52.748868+08:00",
-  "notes": "Bundle 1.7.0 data 2026-12-27.0934: 471 feed (putusan 128, peraturan 107, berita 97, tuntutan 77, kajian 57, viral 5) + 127 studi kasus Saran Ahli Hukum ID+EN, wilayah 91.599, entri permintaan 900001-900019 dipertahankan",
+  "dataVersion": "2026-12-28.0945",
+  "releasedAt": "2026-12-28T09:45:46.851537+08:00",
+  "notes": "Bundle 1.7.0 data 2026-12-28.0945: 476 feed (putusan 128, peraturan 107, berita 99, tuntutan 77, kajian 60, viral 5) + 127 studi kasus Saran Ahli Hukum ID+EN, wilayah 91.599, entri permintaan 900001-900019 dipertahankan",
   "files": [
     {
       "name": "index.html",
@@ -12,8 +12,8 @@
     },
     {
       "name": "data.js",
-      "sha256": "a48d068b84c8ea017b53744f9fc6c3c4c12e25c3cd0540e85929bfe075248a6d",
-      "size": 4391431
+      "sha256": "35666ac4fb0fd5be5845a39ab40912089f647f91eebd5e628fd6a0f6b5424419",
+      "size": 4406091
     }
   ],
   "wilayahFile": {
